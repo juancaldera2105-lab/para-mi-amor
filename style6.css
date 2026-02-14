@@ -1,0 +1,66 @@
+body {
+  margin: 0;
+  overflow: hidden;
+  background: black;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 0;
+}
+
+.mensaje {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  z-index: 2;
+}
+
+.mensaje h1 {
+  font-size: 48px;
+  color: pink;
+  margin: 0;
+}
+
+.mensaje p {
+  font-size: 26px;
+  color: pink;
+  margin-top: 10px;
+}
+
+/* BOTONES DE NAVEGACIÓN */
+.nav {
+  position: fixed;
+  bottom: 20px;
+}
+
+.nav.left {
+  left: 20px;
+}
+
+.nav.center {
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+button {
+  background: linear-gradient(45deg, #ff758c, #ff7eb3);
+  border: none;
+  padding: 12px 20px;
+  cursor: pointer;
+  font-family: 'Dancing Script', cursive;
+  font-size: 18px;
+  color: white;
+  border-radius: 25px;
+  transition: all 0.3s ease-in-out;
+}
+
+button:hover {
+  transform: scale(1.1);
+}

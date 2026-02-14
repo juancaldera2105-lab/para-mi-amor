@@ -1,0 +1,146 @@
+html, body {
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+}
+
+body {
+  display: flex;
+  margin: auto;
+  background: linear-gradient(33deg, #2c303a, #2c303a);
+  background-size: cover;
+  background-position: 50% 50%;
+}
+
+/* SOBRE */
+.envelope {
+  content: url(https://assets.codepen.io/4927073/Envelope3.png);
+  width: 430px;
+  position: absolute;
+  left: 18%;
+  top: 3%;
+  filter: drop-shadow(1.5px 0.75px 1.75px #4d4d4d);
+  z-index: 1;
+}
+
+/* TARJETA */
+.card {
+  position: relative;
+  width: 262px;
+  height: 372px;
+  margin: auto;
+  background-color: #fffffa;
+  box-shadow: inset 5px 0px 15px rgba(0,0,0,0.1),
+              3px 0px 3px rgba(0,0,0,0.3);
+  z-index: 5;
+  transform: scale(1);
+  transform-origin: center center;
+  overflow: hidden;
+}
+
+/* PORTADA */
+.front {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border: 1px solid #e0e0db;
+  backface-visibility: hidden;
+  background-color: #e8e6e3;
+  transform-origin: 0% 50%;
+  transform: perspective(800px) rotateY(0deg);
+  transition: all 1s ease-in-out;
+  z-index: 5; /* ← PORTADA SIEMPRE ARRIBA */
+}
+
+.f-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* PARTE TRASERA */
+.back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden; /* ← ANTES ESTABA VISIBLE */
+  background-color: #fff;
+  transform-origin: 0% 50%;
+  transform: perspective(800px) rotateY(180deg); /* ← ESTO LA PONE DETRÁS */
+  transition: all 1s ease-in-out;
+  box-shadow: inset 5px 0px 15px rgba(0,0,0,0.1),
+              3px 0px 3px rgba(0,0,0,0.3);
+  z-index: 1;
+}
+
+/* ANIMACIÓN */
+.card:hover .front {
+  transform: perspective(800px) rotateY(-170deg);
+}
+
+.card:hover .back {
+  transform: perspective(800px) rotateY(0deg);
+}
+
+/* TEXTO */
+.text-container {
+  width: 90%;
+  height: 90%;
+  margin: auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Roboto;
+  color: #929292;
+  position: absolute;
+  top: 5%;
+  left: 5%;
+  z-index: 10;
+  opacity: 0;
+  pointer-events: none;
+  overflow: auto;
+  transform: scale(0.9); /* ← ARREGLA EL TAMAÑO */
+}
+
+/* Mostrar texto solo cuando el libro está abierto */
+.card:hover .text-container {
+  opacity: 1;
+  pointer-events: auto;
+  transition: opacity 0.4s ease;
+}
+
+/* PÁGINAS */
+.page {
+  display: none;
+  text-align: center;
+  font-family: 'Dancing Script', cursive;
+  font-size: 16px; /* ← REDUCIDO */
+  color: #8b5a2b;
+}
+
+.page.active {
+  display: block;
+  background: rgba(255, 255, 255, 0.35);
+  padding: 10px 15px; /* ← REDUCIDO */
+  border-radius: 12px;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+/* BOTONES */
+button {
+  background: linear-gradient(45deg, #ff758c, #ff7eb3);
+  border: none;
+  padding: 8px 14px; /* ← REDUCIDO */
+  margin-top: 10px;
+  cursor: pointer;
+  font-family: 'Dancing Script', cursive;
+  font-size: 14px; /* ← REDUCIDO */
+  color: white;
+  border-radius: 20px;
+  transition: all 0.3s ease-in-out;
+}
+
+button:hover {
+  transform: scale(1.1);
+}

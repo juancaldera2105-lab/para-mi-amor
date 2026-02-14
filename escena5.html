@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Escena 5</title>
+  <link rel="stylesheet" href="style5.css">
+</head>
+
+<body>
+
+<!-- SOBRE -->
+<div class="envelope"></div>
+
+<!-- TARJETA / LIBRO -->
+<div class="card">
+
+  <!-- PORTADA -->
+  <div class="front">
+    <div class="f-box">
+      <img src="https://assets.codepen.io/4927073/ValCard.png" alt="">
+    </div>
+  </div>
+
+  <!-- PARTE TRASERA -->
+  <div class="back"></div>
+
+  <!-- TEXTO -->
+  <div class="text-container">
+
+    <div class="page active" id="page1">
+      <p>
+        Hoy celebramos nuestro primero año como novios mi vida. Me siento muy orgulloso de nosotros, por como lo hemos llevado y las cosas quie hemos pasado, siento q cada día se vuelve mejor, aunque a veces te pikes.
+      </p>
+      <button onclick="nextPage(2)">Próxima Página</button>
+    </div>
+
+    <div class="page" id="page2">
+      <p>
+        Quiero que los momentos junto a tí no acaben y sigan creciendo, pq cuando estamos jusntos somos mas felices (o no eres feliz😡), quiero que sigamos así muchisisisimisimo tiempo más. Hasta el infinito y más allá.
+      </p>
+      <button onclick="prevPage(1)">Página Anterior</button>
+      <button onclick="nextPage(3)">Próxima Página</button>
+    </div>
+
+    <div class="page" id="page3">
+      <p>
+        Tú eres la mejor cosa que me ha pasado desde que nací, pq seguramente si tú no hubieras llegado, sería el mismo niño mojoneado sin vida social, sin nada. Así que gracias por alegrarme mis días y mejorar mi vida.
+      </p>
+      <button onclick="prevPage(2)">Página Anterior</button>
+      <button onclick="nextPage(4)">Próxima Página</button>
+    </div>
+
+    <div class="page" id="page4">
+      <p>
+        Hoy se cumple 1 año desde que te pedí ser mi novia, y doy gracias a Dios que no me cagué y si lo hice.
+      </p>
+      <p>
+        Para mi mejor amiga y mi novia. Te amo mucho mi princesita. &hearts;
+      </p>
+      <button onclick="prevPage(3)">Página Anterior</button>
+    </div>
+
+  </div>
+</div>
+
+<!-- JS -->
+<script src="script5.js"></script>
+
+<!-- NAVEGACIÓN ENTRE ESCENAS -->
+<div style="position:fixed; bottom:15px; right:15px;">
+  <button onclick="window.location.href='escena6.html'">Siguiente ➜</button>
+</div>
+
+<div style="position:fixed; bottom:15px; left:15px;">
+  <button onclick="window.location.href='escena4.html'">Anterior</button>
+</div>
+
+<div style="position:fixed; bottom:15px; left:50%; transform:translateX(-50%);">
+  <button onclick="window.location.href='index.html'">Inicio</button>
+</div>
+
+</body>
+</html>

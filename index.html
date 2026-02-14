@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Para ti 💖</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #ff9ec4, #ff6fa3, #ff4b8b);
+      background-size: 400% 400%;
+      animation: gradientMove 12s ease infinite;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      color: white;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    @keyframes gradientMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    #intro h1 {
+      font-size: 2.2rem;
+      margin-bottom: 20px;
+      text-shadow: 0 0 10px rgba(255,255,255,0.7);
+    }
+
+    #intro p {
+      font-size: 1.2rem;
+      max-width: 80%;
+      margin: 0 auto 20px;
+    }
+
+    #intro button {
+      padding: 15px 35px;
+      font-size: 1.2rem;
+      border: none;
+      border-radius: 40px;
+      background: #ff2f75;
+      color: white;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.3s;
+      box-shadow: 0 0 15px rgba(255, 80, 140, 0.6);
+    }
+
+    #intro button:hover {
+      transform: scale(1.1);
+      background: #ff4f95;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Música -->
+  <audio id="bgMusic" loop>
+    <source src="tuCancion.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Pantalla inicial -->
+  <div id="intro">
+    <h1>Para ti, mi amor 💖</h1>
+    <p>
+      Preparé algo especial para ti...  
+      Toca el botón cuando estés lista.
+    </p>
+    <button onclick="startSurprise()">Comenzar ✨</button>
+  </div>
+
+  <script>
+    function startSurprise() {
+      const music = document.getElementById("bgMusic");
+      music.volume = 0.4;
+      music.play().catch(() => {});
+
+      // Oculta la pantalla inicial
+      document.getElementById("intro").style.display = "none";
+
+      // Te manda a la primera escena
+      window.location.href = "escena1.html";
+    }
+  </script>
+
+</body>
+</html>
